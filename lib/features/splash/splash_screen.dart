@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_text_styles.dart';
-import '../../core/widgets/bazinga_logo_mark.dart';
 import '../onboarding/onboarding_screen.dart';
 
 class SplashScreen extends StatefulWidget {
@@ -105,7 +104,7 @@ class _SplashScreenState extends State<SplashScreen>
                 opacity: _logoOpacity,
                 child: ScaleTransition(
                   scale: _logoScale,
-                  child: const BazingaLogoMark(size: 110),
+                  child: Image.asset('assets/images/logo.png', width: 110, height: 110),
                 ),
               ),
               const SizedBox(height: 32),

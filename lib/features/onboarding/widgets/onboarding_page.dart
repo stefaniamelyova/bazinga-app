@@ -15,7 +15,7 @@ class OnboardingPage extends StatelessWidget {
       child: Column(
         children: [
           const Spacer(),
-          IllustrationView(type: data.illustration),
+          IllustrationView(asset: data.illustrationAsset),
           const SizedBox(height: 40),
           Text(
             data.title,
