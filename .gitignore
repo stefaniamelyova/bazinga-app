@@ -9,6 +9,7 @@ CLAUDE.md
 .codeium/
 .supermaven/
 .tabnine/
+.remember/
 
 # Miscellaneous
 *.class
