@@ -20,7 +20,7 @@ abstract final class AppColors {
 
   static const LinearGradient brandHorizontal = LinearGradient(
     colors: brandStops,
-    begin: Alignment.centerLeft,
-    end: Alignment.centerRight,
+    begin: Alignment.bottomLeft,
+    end: Alignment.topRight,
   );
 }
