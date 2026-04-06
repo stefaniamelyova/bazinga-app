@@ -31,7 +31,7 @@ class _ChatBubbleState extends State<ChatBubble> {
         margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 5),
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
         decoration: BoxDecoration(
-          gradient: AppColors.brandHorizontal,
+          color: AppColors.purple,
           borderRadius: const BorderRadius.only(
             topLeft: Radius.circular(20),
             topRight: Radius.circular(20),
