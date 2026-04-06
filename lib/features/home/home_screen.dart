@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_text_styles.dart';
-import '../../core/widgets/gradient_pill_button.dart';
 import 'models/chat_message.dart';
 import 'widgets/chat_bubble.dart';
 
@@ -123,68 +122,92 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget _buildInputBar() {
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          // Text field
-          Container(
-            decoration: BoxDecoration(
-              color: Colors.white,
-              borderRadius: BorderRadius.circular(28),
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black.withValues(alpha: 0.06),
-                  blurRadius: 8,
-                  offset: const Offset(0, 2),
-                ),
-              ],
+      child: Container(
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(28),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withValues(alpha: 0.06),
+              blurRadius: 8,
+              offset: const Offset(0, 2),
             ),
-            child: Row(
-              children: [
-                Expanded(
-                  child: TextField(
-                    controller: _textController,
-                    style: AppTextStyles.onboardingBody,
-                    textInputAction: TextInputAction.send,
-                    onSubmitted: (_) => _send(),
-                    maxLines: null,
-                    decoration: InputDecoration(
-                      hintText: 'TYPE ANYTHING',
-                      hintStyle: AppTextStyles.inputHint,
-                      border: InputBorder.none,
-                      contentPadding: const EdgeInsets.symmetric(
-                        horizontal: 20,
-                        vertical: 14,
-                      ),
-                    ),
+          ],
+        ),
+        child: Row(
+          children: [
+            Expanded(
+              child: TextField(
+                controller: _textController,
+                style: AppTextStyles.onboardingBody,
+                textInputAction: TextInputAction.send,
+                onSubmitted: (_) => _send(),
+                maxLines: null,
+                decoration: InputDecoration(
+                  hintText: 'TYPE ANYTHING',
+                  hintStyle: AppTextStyles.inputHint,
+                  border: InputBorder.none,
+                  contentPadding: const EdgeInsets.symmetric(
+                    horizontal: 20,
+                    vertical: 14,
                   ),
                 ),
-                Padding(
-                  padding: const EdgeInsets.all(6),
-                  child: GestureDetector(
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.all(5),
+              child: ValueListenableBuilder<TextEditingValue>(
+                valueListenable: _textController,
+                builder: (_, value, _) {
+                  final isTyping = value.text.isNotEmpty;
+                  return GestureDetector(
                     onTap: _send,
-                    child: Container(
-                      width: 38,
-                      height: 38,
+                    child: AnimatedContainer(
+                      duration: const Duration(milliseconds: 250),
+                      curve: Curves.easeInOut,
+                      height: 40,
+                      width: isTyping ? 40 : 114,
+                      clipBehavior: Clip.antiAlias,
                       decoration: BoxDecoration(
                         gradient: AppColors.brandHorizontal,
-                        shape: BoxShape.circle,
+                        borderRadius: BorderRadius.circular(20),
                       ),
-                      child: const Icon(
-                        Icons.arrow_upward_rounded,
-                        color: Colors.white,
-                        size: 20,
+                      child: AnimatedSwitcher(
+                        duration: const Duration(milliseconds: 180),
+                        child: isTyping
+                            ? const Icon(
+                                Icons.arrow_upward_rounded,
+                                color: Colors.white,
+                                size: 20,
+                                key: ValueKey('icon'),
+                              )
+                            : Row(
+                                key: const ValueKey('full'),
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  Text(
+                                    'ANALYSE',
+                                    style: AppTextStyles.buttonLabel.copyWith(
+                                      fontSize: 11,
+                                      letterSpacing: 1.5,
+                                    ),
+                                  ),
+                                  const SizedBox(width: 6),
+                                  const Icon(
+                                    Icons.arrow_upward_rounded,
+                                    color: Colors.white,
+                                    size: 15,
+                                  ),
+                                ],
+                              ),
                       ),
                     ),
-                  ),
-                ),
-              ],
+                  );
+                },
+              ),
             ),
-          ),
-          const SizedBox(height: 12),
-          // Analyse button
-          GradientPillButton(label: 'ANALYSE', onTap: _send),
-        ],
+          ],
+        ),
       ),
     );
   }
