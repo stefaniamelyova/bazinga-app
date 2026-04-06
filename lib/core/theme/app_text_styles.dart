@@ -39,4 +39,39 @@ abstract final class AppTextStyles {
         fontWeight: FontWeight.w700,
         letterSpacing: 2.5,
       );
+
+  static TextStyle get brandName => GoogleFonts.montserrat(
+        color: Colors.white, // replaced by ShaderMask
+        fontSize: 24,
+        fontWeight: FontWeight.w900,
+        letterSpacing: 2.0,
+      );
+
+  static TextStyle get emptyState => GoogleFonts.montserrat(
+        color: AppColors.textSecondary,
+        fontSize: 13,
+        fontWeight: FontWeight.w400,
+        letterSpacing: 1.8,
+      );
+
+  static TextStyle get inputHint => GoogleFonts.montserrat(
+        color: AppColors.textSecondary,
+        fontSize: 12,
+        fontWeight: FontWeight.w500,
+        letterSpacing: 1.5,
+      );
+
+  static TextStyle get chatText => GoogleFonts.montserrat(
+        color: Colors.white,
+        fontSize: 14,
+        fontWeight: FontWeight.w400,
+        height: 1.45,
+      );
+
+  static TextStyle get seeMore => GoogleFonts.montserrat(
+        color: Colors.white70,
+        fontSize: 12,
+        fontWeight: FontWeight.w600,
+        letterSpacing: 0.5,
+      );
 }

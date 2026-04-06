@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../../core/theme/app_text_styles.dart';
 import '../models/onboarding_page_data.dart';
-import 'onboarding_illustration.dart';
 
 class OnboardingPage extends StatelessWidget {
   final OnboardingPageData data;
@@ -15,7 +14,7 @@ class OnboardingPage extends StatelessWidget {
       child: Column(
         children: [
           const Spacer(),
-          IllustrationView(asset: data.illustrationAsset),
+          Image.asset(data.illustrationAsset, height: 280, fit: BoxFit.contain),
           const SizedBox(height: 40),
           Text(
             data.title,
