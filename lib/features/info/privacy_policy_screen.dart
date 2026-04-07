@@ -72,15 +72,13 @@ class PrivacyPolicyScreen extends StatelessWidget {
                       ),
                     ),
                     const SizedBox(height: 20),
+                    GradientPillButton(
+                      label: 'GOT IT',
+                      onTap: () => Navigator.pop(context),
+                    ),
+                    const SizedBox(height: 20),
                   ],
                 ),
-              ),
-            ),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(20, 8, 20, 20),
-              child: GradientPillButton(
-                label: 'GOT IT',
-                onTap: () => Navigator.pop(context),
               ),
             ),
           ],
