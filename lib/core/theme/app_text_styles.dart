@@ -74,4 +74,11 @@ abstract final class AppTextStyles {
         fontWeight: FontWeight.w600,
         letterSpacing: 0.5,
       );
+
+  static TextStyle get screenTitle => GoogleFonts.montserrat(
+        color: AppColors.textPrimary,
+        fontSize: 20,
+        fontWeight: FontWeight.w800,
+        letterSpacing: 0.5,
+      );
 }
