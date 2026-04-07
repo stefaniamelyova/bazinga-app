@@ -3,6 +3,12 @@ import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_text_styles.dart';
 import '../models/chat_message.dart';
 
+String _formatTimestamp(DateTime dt) {
+  final h = dt.hour.toString().padLeft(2, '0');
+  final m = dt.minute.toString().padLeft(2, '0');
+  return '$h:$m';
+}
+
 class ChatBubble extends StatefulWidget {
   final ChatMessage message;
 
@@ -22,43 +28,70 @@ class _ChatBubbleState extends State<ChatBubble> {
 
   @override
   Widget build(BuildContext context) {
+    final maxWidth = MediaQuery.of(context).size.width * 0.72;
     return Align(
       alignment: Alignment.centerRight,
-      child: Container(
-        constraints: BoxConstraints(
-          maxWidth: MediaQuery.of(context).size.width * 0.78,
-        ),
-        margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 5),
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-        decoration: BoxDecoration(
-          color: AppColors.purple,
-          borderRadius: const BorderRadius.only(
-            topLeft: Radius.circular(20),
-            topRight: Radius.circular(20),
-            bottomLeft: Radius.circular(20),
-            bottomRight: Radius.circular(4),
-          ),
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.end,
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text(
-              widget.message.text,
-              style: AppTextStyles.chatText,
-              maxLines: (_isLong && !_expanded) ? _maxLines : null,
-              overflow: (_isLong && !_expanded) ? TextOverflow.ellipsis : null,
-            ),
-            if (_isLong && !_expanded)
-              GestureDetector(
-                onTap: () => setState(() => _expanded = true),
-                child: Padding(
-                  padding: const EdgeInsets.only(top: 6),
-                  child: Text('See more', style: AppTextStyles.seeMore),
-                ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.end,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Container(
+            constraints: BoxConstraints(maxWidth: maxWidth),
+            margin: const EdgeInsets.fromLTRB(16, 5, 16, 2),
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+            decoration: const BoxDecoration(
+              color: AppColors.purple,
+              borderRadius: BorderRadius.only(
+                topLeft: Radius.circular(20),
+                topRight: Radius.circular(20),
+                bottomLeft: Radius.circular(20),
+                bottomRight: Radius.circular(4),
               ),
-          ],
-        ),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.end,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  widget.message.text,
+                  style: AppTextStyles.chatText,
+                  maxLines: (_isLong && !_expanded) ? _maxLines : null,
+                  overflow:
+                      (_isLong && !_expanded) ? TextOverflow.ellipsis : null,
+                ),
+                if (_isLong && !_expanded)
+                  GestureDetector(
+                    onTap: () => setState(() => _expanded = true),
+                    child: Padding(
+                      padding: const EdgeInsets.only(top: 6),
+                      child: ShaderMask(
+                        shaderCallback: (bounds) =>
+                            AppColors.brandHorizontal.createShader(bounds),
+                        blendMode: BlendMode.srcIn,
+                        child: Text(
+                          'See more',
+                          style: AppTextStyles.seeMore
+                              .copyWith(color: Colors.white),
+                        ),
+                      ),
+                    ),
+                  ),
+              ],
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.only(right: 18, bottom: 4),
+            child: Text(
+              _formatTimestamp(widget.message.timestamp),
+              style: AppTextStyles.onboardingBody.copyWith(
+                fontSize: 10,
+                color: AppColors.textSecondary,
+                letterSpacing: 0.3,
+                height: 1.0,
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }

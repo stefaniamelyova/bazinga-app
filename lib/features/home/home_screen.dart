@@ -79,23 +79,24 @@ class _HomeScreenState extends State<HomeScreen> {
             child: Text('BAZINGA', style: AppTextStyles.brandName),
           ),
           const Spacer(),
-          GestureDetector(
-            onTap: () => _scaffoldKey.currentState?.openDrawer(),
-            child: Container(
-              width: 36,
-              height: 36,
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(10),
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.black.withValues(alpha: 0.06),
-                    blurRadius: 6,
-                    offset: const Offset(0, 2),
-                  ),
-                ],
-              ),
-              child: Icon(
+          Container(
+            width: 36,
+            height: 36,
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(10),
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.black.withValues(alpha: 0.06),
+                  blurRadius: 6,
+                  offset: const Offset(0, 2),
+                ),
+              ],
+            ),
+            child: IconButton(
+              padding: EdgeInsets.zero,
+              onPressed: () => _scaffoldKey.currentState?.openDrawer(),
+              icon: Icon(
                 Icons.menu_rounded,
                 size: 20,
                 color: AppColors.textPrimary.withValues(alpha: 0.7),
@@ -110,10 +111,13 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget _buildChatArea() {
     if (_messages.isEmpty) {
       return Center(
-        child: Text(
-          'PASTE YOUR CONVERSATION HERE',
-          style: AppTextStyles.emptyState,
-          textAlign: TextAlign.center,
+        child: Opacity(
+          opacity: 0.5,
+          child: Text(
+            'PASTE YOUR CONVERSATION HERE',
+            style: AppTextStyles.emptyState,
+            textAlign: TextAlign.center,
+          ),
         ),
       );
     }
@@ -149,7 +153,8 @@ class _HomeScreenState extends State<HomeScreen> {
                 style: AppTextStyles.onboardingBody,
                 textInputAction: TextInputAction.send,
                 onSubmitted: (_) => _send(),
-                maxLines: null,
+                maxLines: 4,
+                minLines: 1,
                 decoration: InputDecoration(
                   hintText: 'TYPE ANYTHING',
                   hintStyle: AppTextStyles.inputHint,

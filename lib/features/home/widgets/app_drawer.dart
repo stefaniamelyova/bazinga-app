@@ -9,7 +9,9 @@ class AppDrawer extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final drawerWidth = MediaQuery.of(context).size.width * 0.75;
     return Drawer(
+      width: drawerWidth,
       backgroundColor: Colors.white,
       child: SafeArea(
         child: Column(
@@ -26,7 +28,7 @@ class AppDrawer extends StatelessWidget {
             ),
             const Divider(height: 1),
             ListTile(
-              leading: const Icon(Icons.help_outline_rounded,
+              leading: const Icon(Icons.info_outline,
                   color: AppColors.textPrimary),
               title: Text(
                 'How it works',
@@ -36,6 +38,8 @@ class AppDrawer extends StatelessWidget {
                   letterSpacing: 0.5,
                 ),
               ),
+              contentPadding:
+                  const EdgeInsets.symmetric(horizontal: 20, vertical: 4),
               onTap: () {
                 Navigator.pop(context);
                 Navigator.push(
@@ -57,6 +61,8 @@ class AppDrawer extends StatelessWidget {
                   letterSpacing: 0.5,
                 ),
               ),
+              contentPadding:
+                  const EdgeInsets.symmetric(horizontal: 20, vertical: 4),
               onTap: () {
                 Navigator.pop(context);
                 Navigator.push(
