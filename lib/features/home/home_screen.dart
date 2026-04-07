@@ -199,12 +199,6 @@ class _HomeScreenState extends State<HomeScreen> {
                                       letterSpacing: 1.5,
                                     ),
                                   ),
-                                  const SizedBox(width: 6),
-                                  const Icon(
-                                    Icons.arrow_upward_rounded,
-                                    color: Colors.white,
-                                    size: 15,
-                                  ),
                                 ],
                               ),
                       ),
