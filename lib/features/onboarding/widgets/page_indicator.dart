@@ -30,8 +30,8 @@ class _Dot extends StatelessWidget {
       duration: const Duration(milliseconds: 300),
       curve: Curves.easeInOut,
       margin: const EdgeInsets.symmetric(horizontal: 4),
-      height: 8,
-      width: active ? 24 : 8,
+      height: 10,
+      width: active ? 28 : 10,
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(4),
         gradient: active ? AppColors.brandHorizontal : null,

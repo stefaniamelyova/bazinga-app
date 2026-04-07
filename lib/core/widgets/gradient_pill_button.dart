@@ -6,10 +6,15 @@ class GradientPillButton extends StatelessWidget {
   final String label;
   final VoidCallback onTap;
 
+  /// Optional explicit width. When null the button expands to [double.infinity]
+  /// so it fills whatever horizontal space the parent provides.
+  final double? width;
+
   const GradientPillButton({
     super.key,
     required this.label,
     required this.onTap,
+    this.width,
   });
 
   @override
@@ -17,7 +22,7 @@ class GradientPillButton extends StatelessWidget {
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        width: 220,
+        width: width ?? double.infinity,
         height: 52,
         decoration: BoxDecoration(
           gradient: AppColors.brandHorizontal,

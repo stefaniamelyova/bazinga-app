@@ -68,11 +68,17 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               current: _currentPage,
             ),
             const SizedBox(height: 28),
-            GradientPillButton(
-              label: kOnboardingPages[_currentPage].buttonLabel,
-              onTap: _onButtonTap,
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 24),
+              child: GradientPillButton(
+                label: kOnboardingPages[_currentPage].buttonLabel,
+                onTap: _onButtonTap,
+              ),
             ),
-            const SizedBox(height: 44),
+            SizedBox(
+              height: (MediaQuery.of(context).padding.bottom + 16)
+                  .clamp(16.0, double.infinity),
+            ),
           ],
         ),
       ),

@@ -96,17 +96,25 @@ class _SplashScreenState extends State<SplashScreen>
       body: Container(
         decoration: const BoxDecoration(gradient: AppColors.brand),
         child: Center(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              // Animated logo
-              FadeTransition(
-                opacity: _logoOpacity,
-                child: ScaleTransition(
-                  scale: _logoScale,
-                  child: Image.asset('assets/images/logo.png', width: 110, height: 110),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 32),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                // Animated logo
+                FadeTransition(
+                  opacity: _logoOpacity,
+                  child: ScaleTransition(
+                    scale: _logoScale,
+                    child: ConstrainedBox(
+                      constraints: const BoxConstraints(
+                        maxWidth: 120,
+                        maxHeight: 120,
+                      ),
+                      child: Image.asset('assets/images/logo.png', fit: BoxFit.contain),
+                    ),
+                  ),
                 ),
-              ),
               const SizedBox(height: 32),
               // Animated text block
               FadeTransition(
@@ -127,6 +135,7 @@ class _SplashScreenState extends State<SplashScreen>
                 ),
               ),
             ],
+            ),
           ),
         ),
       ),
