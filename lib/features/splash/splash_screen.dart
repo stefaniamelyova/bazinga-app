@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../core/navigation/app_transitions.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_text_styles.dart';
 import '../onboarding/onboarding_screen.dart';
@@ -74,13 +75,7 @@ class _SplashScreenState extends State<SplashScreen>
 
   void _goToOnboarding() {
     Navigator.of(context).pushReplacement(
-      PageRouteBuilder(
-        transitionDuration: const Duration(milliseconds: 500),
-        pageBuilder: (_, animation, _) => FadeTransition(
-          opacity: animation,
-          child: const OnboardingScreen(),
-        ),
-      ),
+      AppTransitions.fade(const OnboardingScreen()),
     );
   }
 

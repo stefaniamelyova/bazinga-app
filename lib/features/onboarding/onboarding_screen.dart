@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../core/navigation/app_transitions.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/widgets/gradient_pill_button.dart';
 import '../home/home_screen.dart';
@@ -36,7 +37,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       );
     } else {
       Navigator.of(context).pushReplacement(
-        MaterialPageRoute(builder: (_) => const HomeScreen()),
+        AppTransitions.slideUp(const HomeScreen()),
       );
     }
   }

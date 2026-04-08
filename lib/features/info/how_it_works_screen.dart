@@ -4,8 +4,68 @@ import '../../core/theme/app_text_styles.dart';
 import '../../core/widgets/gradient_pill_button.dart';
 import 'widgets/info_card.dart';
 
-class HowItWorksScreen extends StatelessWidget {
+class HowItWorksScreen extends StatefulWidget {
   const HowItWorksScreen({super.key});
+
+  @override
+  State<HowItWorksScreen> createState() => _HowItWorksScreenState();
+}
+
+class _HowItWorksScreenState extends State<HowItWorksScreen>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _controller;
+
+  late final Animation<double> _anim1;
+  late final Animation<double> _anim2;
+  late final Animation<double> _anim3;
+  late final Animation<double> _anim4;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = AnimationController(
+      duration: const Duration(milliseconds: 600),
+      vsync: this,
+    );
+
+    _anim1 = CurvedAnimation(
+      parent: _controller,
+      curve: const Interval(0.0, 0.6, curve: Curves.easeOut),
+    );
+    _anim2 = CurvedAnimation(
+      parent: _controller,
+      curve: const Interval(0.15, 0.75, curve: Curves.easeOut),
+    );
+    _anim3 = CurvedAnimation(
+      parent: _controller,
+      curve: const Interval(0.30, 0.90, curve: Curves.easeOut),
+    );
+    _anim4 = CurvedAnimation(
+      parent: _controller,
+      curve: const Interval(0.45, 1.0, curve: Curves.easeOut),
+    );
+
+    _controller.forward();
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  Widget _animated(Widget child, Animation<double> animation) {
+    return FadeTransition(
+      opacity: animation,
+      child: SlideTransition(
+        position: Tween<Offset>(
+          begin: const Offset(0, 0.08),
+          end: Offset.zero,
+        ).animate(animation),
+        child: child,
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -21,34 +81,49 @@ class HowItWorksScreen extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
-                      'HOW IT WORKS?',
-                      style: AppTextStyles.screenTitle,
+                    _animated(
+                      Text(
+                        'HOW IT WORKS?',
+                        style: AppTextStyles.screenTitle,
+                      ),
+                      _anim1,
                     ),
                     const SizedBox(height: 20),
-                    const InfoCard(
-                      title: 'Paste a conversation',
-                      body:
-                          'Copy any message or chat into the app.\nNo accounts or connections required - your data stays private.',
+                    _animated(
+                      const InfoCard(
+                        title: 'Paste a conversation',
+                        body:
+                            'Copy any message or chat into the app.\nNo accounts or connections required - your data stays private.',
+                      ),
+                      _anim1,
                     ),
                     const SizedBox(height: 12),
-                    const InfoCard(
-                      title: 'We analyze the message',
-                      body:
-                          'Bazinga looks at wording, emotional tone,\nand context to find possible sarcasm patterns..',
+                    _animated(
+                      const InfoCard(
+                        title: 'We analyze the message',
+                        body:
+                            'Bazinga looks at wording, emotional tone,\nand context to find possible sarcasm patterns..',
+                      ),
+                      _anim2,
                     ),
                     const SizedBox(height: 12),
-                    const InfoCard(
-                      title: 'Get your result',
-                      body:
-                          'You\'ll see a probability score and a short explanation\nshowing why the message might be sarcastic.',
+                    _animated(
+                      const InfoCard(
+                        title: 'Get your result',
+                        body:
+                            'You\'ll see a probability score and a short explanation\nshowing why the message might be sarcastic.',
+                      ),
+                      _anim3,
                     ),
                     const SizedBox(height: 12),
-                    const InfoCard(
-                      title: 'Not always exact',
-                      body:
-                          'Sarcasm depends on context, tone, and people.\nBazinga gives suggestions - not final answers.',
-                      isGradient: true,
+                    _animated(
+                      const InfoCard(
+                        title: 'Not always exact',
+                        body:
+                            'Sarcasm depends on context, tone, and people.\nBazinga gives suggestions - not final answers.',
+                        isGradient: true,
+                      ),
+                      _anim4,
                     ),
                   ],
                 ),
