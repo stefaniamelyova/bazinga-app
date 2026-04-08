@@ -12,16 +12,34 @@ class HomeScreen extends StatefulWidget {
   State<HomeScreen> createState() => _HomeScreenState();
 }
 
-class _HomeScreenState extends State<HomeScreen> {
+class _HomeScreenState extends State<HomeScreen>
+    with SingleTickerProviderStateMixin {
   final _scaffoldKey = GlobalKey<ScaffoldState>();
   final _textController = TextEditingController();
   final _scrollController = ScrollController();
   final List<ChatMessage> _messages = [];
 
+  late final AnimationController _pulseController;
+  late final Animation<double> _pulseAnimation;
+
+  @override
+  void initState() {
+    super.initState();
+    _pulseController = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 2000),
+    );
+    _pulseAnimation = Tween<double>(begin: 0.4, end: 0.6).animate(
+      CurvedAnimation(parent: _pulseController, curve: Curves.easeInOut),
+    );
+    _pulseController.repeat(reverse: true);
+  }
+
   @override
   void dispose() {
     _textController.dispose();
     _scrollController.dispose();
+    _pulseController.dispose();
     super.dispose();
   }
 
@@ -111,8 +129,8 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget _buildChatArea() {
     if (_messages.isEmpty) {
       return Center(
-        child: Opacity(
-          opacity: 0.5,
+        child: FadeTransition(
+          opacity: _pulseAnimation,
           child: Text(
             'PASTE YOUR CONVERSATION HERE',
             style: AppTextStyles.emptyState,
@@ -172,47 +190,76 @@ class _HomeScreenState extends State<HomeScreen> {
                 valueListenable: _textController,
                 builder: (_, value, _) {
                   final isTyping = value.text.isNotEmpty;
-                  return GestureDetector(
+                  return _AnalyseButton(
+                    isTyping: isTyping,
                     onTap: _send,
-                    child: AnimatedContainer(
-                      duration: const Duration(milliseconds: 250),
-                      curve: Curves.easeInOut,
-                      height: 40,
-                      width: isTyping ? 40 : 114,
-                      clipBehavior: Clip.antiAlias,
-                      decoration: BoxDecoration(
-                        gradient: AppColors.brandHorizontal,
-                        borderRadius: BorderRadius.circular(20),
-                      ),
-                      child: AnimatedSwitcher(
-                        duration: const Duration(milliseconds: 180),
-                        child: isTyping
-                            ? const Icon(
-                                Icons.arrow_upward_rounded,
-                                color: Colors.white,
-                                size: 20,
-                                key: ValueKey('icon'),
-                              )
-                            : Row(
-                                key: const ValueKey('full'),
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                children: [
-                                  Text(
-                                    'ANALYSE',
-                                    style: AppTextStyles.buttonLabel.copyWith(
-                                      fontSize: 11,
-                                      letterSpacing: 1.5,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                      ),
-                    ),
                   );
                 },
               ),
             ),
           ],
+        ),
+      ),
+    );
+  }
+}
+
+class _AnalyseButton extends StatefulWidget {
+  final bool isTyping;
+  final VoidCallback onTap;
+
+  const _AnalyseButton({required this.isTyping, required this.onTap});
+
+  @override
+  State<_AnalyseButton> createState() => _AnalyseButtonState();
+}
+
+class _AnalyseButtonState extends State<_AnalyseButton> {
+  bool _pressed = false;
+
+  @override
+  Widget build(BuildContext context) {
+    return AnimatedScale(
+      scale: _pressed ? 0.96 : 1.0,
+      duration: const Duration(milliseconds: 120),
+      child: GestureDetector(
+        onTap: widget.onTap,
+        onTapDown: (_) => setState(() => _pressed = true),
+        onTapUp: (_) => setState(() => _pressed = false),
+        onTapCancel: () => setState(() => _pressed = false),
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 250),
+          curve: Curves.easeInOut,
+          height: 40,
+          width: widget.isTyping ? 40 : 114,
+          clipBehavior: Clip.antiAlias,
+          decoration: BoxDecoration(
+            gradient: AppColors.brandHorizontal,
+            borderRadius: BorderRadius.circular(20),
+          ),
+          child: AnimatedSwitcher(
+            duration: const Duration(milliseconds: 180),
+            child: widget.isTyping
+                ? const Icon(
+                    Icons.arrow_upward_rounded,
+                    color: Colors.white,
+                    size: 20,
+                    key: ValueKey('icon'),
+                  )
+                : Row(
+                    key: const ValueKey('full'),
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Text(
+                        'ANALYSE',
+                        style: AppTextStyles.buttonLabel.copyWith(
+                          fontSize: 11,
+                          letterSpacing: 1.5,
+                        ),
+                      ),
+                    ],
+                  ),
+          ),
         ),
       ),
     );

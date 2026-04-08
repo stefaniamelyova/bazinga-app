@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../core/navigation/app_transitions.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_text_styles.dart';
 import '../../info/how_it_works_screen.dart';
@@ -44,9 +45,7 @@ class AppDrawer extends StatelessWidget {
                 Navigator.pop(context);
                 Navigator.push(
                   context,
-                  MaterialPageRoute(
-                    builder: (_) => const HowItWorksScreen(),
-                  ),
+                  AppTransitions.slideRight(const HowItWorksScreen()),
                 );
               },
             ),
@@ -67,9 +66,7 @@ class AppDrawer extends StatelessWidget {
                 Navigator.pop(context);
                 Navigator.push(
                   context,
-                  MaterialPageRoute(
-                    builder: (_) => const PrivacyPolicyScreen(),
-                  ),
+                  AppTransitions.slideRight(const PrivacyPolicyScreen()),
                 );
               },
             ),
