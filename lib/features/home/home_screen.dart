@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_text_styles.dart';
+import '../../core/services/gif_picker.dart';
+import '../../core/services/sarcasm_service.dart';
 import 'models/chat_message.dart';
 import 'widgets/app_drawer.dart';
 import 'widgets/chat_bubble.dart';
+import 'widgets/reply_bubble.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -17,6 +20,7 @@ class _HomeScreenState extends State<HomeScreen>
   final _scaffoldKey = GlobalKey<ScaffoldState>();
   final _textController = TextEditingController();
   final _scrollController = ScrollController();
+  final _sarcasmService = SarcasmService();
   final List<ChatMessage> _messages = [];
 
   late final AnimationController _pulseController;
@@ -37,17 +41,54 @@ class _HomeScreenState extends State<HomeScreen>
 
   @override
   void dispose() {
+    _sarcasmService.dispose();
     _textController.dispose();
     _scrollController.dispose();
     _pulseController.dispose();
     super.dispose();
   }
 
-  void _send() {
+  List<({String text, int percentage})> _buildHistory() {
+    final result = <({String text, int percentage})>[];
+    for (var i = 0; i < _messages.length - 1; i++) {
+      final msg = _messages[i];
+      final next = _messages[i + 1];
+      if (msg.isUserMessage && !next.isUserMessage && next.reply != null) {
+        result.add((text: msg.text, percentage: next.reply!.percentage));
+      }
+    }
+    return result;
+  }
+
+  void _send() async {
     final text = _textController.text.trim();
     if (text.isEmpty) return;
-    setState(() => _messages.add(ChatMessage(text: text)));
+
+    final history = _buildHistory();
+    final replyMessage = ChatMessage(
+      text: '',
+      isUserMessage: false,
+      isLoading: true,
+    );
+
+    setState(() {
+      _messages.add(ChatMessage(text: text));
+      _messages.add(replyMessage);
+    });
     _textController.clear();
+    _scrollToBottom();
+
+    final result = await _sarcasmService.analyse(text, history: history);
+    if (!mounted) return;
+
+    final replyIndex = _messages.indexOf(replyMessage);
+    setState(() {
+      _messages[replyIndex] = replyMessage.copyWith(
+        isLoading: false,
+        reply: result,
+        gifPath: GifPicker.pick(result.percentage),
+      );
+    });
     _scrollToBottom();
   }
 
@@ -97,6 +138,37 @@ class _HomeScreenState extends State<HomeScreen>
             child: Text('BAZINGA', style: AppTextStyles.brandName),
           ),
           const Spacer(),
+          AnimatedOpacity(
+            opacity: _messages.isNotEmpty ? 1.0 : 0.0,
+            duration: const Duration(milliseconds: 200),
+            child: Container(
+              width: 36,
+              height: 36,
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(10),
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.black.withValues(alpha: 0.06),
+                    blurRadius: 6,
+                    offset: const Offset(0, 2),
+                  ),
+                ],
+              ),
+              child: IconButton(
+                padding: EdgeInsets.zero,
+                onPressed: _messages.isNotEmpty
+                    ? () => setState(() => _messages.clear())
+                    : null,
+                icon: Icon(
+                  Icons.delete_outline_rounded,
+                  size: 20,
+                  color: AppColors.textPrimary.withValues(alpha: 0.7),
+                ),
+              ),
+            ),
+          ),
+          const SizedBox(width: 8),
           Container(
             width: 36,
             height: 36,
@@ -144,7 +216,12 @@ class _HomeScreenState extends State<HomeScreen>
       controller: _scrollController,
       padding: const EdgeInsets.symmetric(vertical: 12),
       itemCount: _messages.length,
-      itemBuilder: (_, i) => ChatBubble(message: _messages[i]),
+      itemBuilder: (_, i) {
+          final msg = _messages[i];
+          return msg.isUserMessage
+              ? ChatBubble(message: msg)
+              : ReplyBubble(message: msg);
+        },
     );
   }
 
